@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#161616">
+<title>Thesis explorer – SO₂ dispersion with CFD</title><meta name="description" content="Weather clustering and CFD modelling of SO₂ dispersion from a sulphuric acid plant stack: scenarios, heatmaps and exposure risk maps by Abyan Daffa (ITS)."><meta property="og:type" content="website"><meta property="og:url" content="https://abyandaffa.daffaabyan05.workers.dev/thesis.html"><meta property="og:title" content="Thesis explorer – SO₂ dispersion with CFD"><meta property="og:description" content="Weather clustering and CFD modelling of SO₂ dispersion from a sulphuric acid plant stack: scenarios, heatmaps and exposure risk maps by Abyan Daffa (ITS)."><meta property="og:image" content="https://abyandaffa.daffaabyan05.workers.dev/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Abyan Daffa Luthfi Putra, Environmental Engineer, HSE and Sustainability"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://abyandaffa.daffaabyan05.workers.dev/thesis.html">
+
+<meta name="claude:search" content="An interactive companion site for an undergraduate thesis on sulfur dioxide dispersion around a sulfuric acid plant, modelled with CFD and weather clustering. Visitors switch between five weather scenarios, compare plume heatmaps and risk maps, and explore sensitivity runs on building height, stack height and emission rate. Navy and lime design with model figures.">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#161616;--lime:#D4AF37;--bg:light-dark(#FAFAFA,#0C0C0C);--ink:light-dark(#161616,#F2F2F2);--mut:light-dark(#666666,var(--sub));--pan:light-dark(#E8E8E8,var(--p2));--card:light-dark(#FFFFFF,#1C1C1C);--hero:light-dark(#F0F0F0,#161616);--on:light-dark(#161616,#FAFAFA);--sub:light-dark(#666666,var(--sub));--acc:light-dark(#8F6E12,#D4AF37);--p2:light-dark(#FFFFFF,var(--p2));--p3:light-dark(#E8E8E8,var(--p3));--ln:light-dark(#DCDCDC,var(--ln))}
+:root[data-theme=light]{color-scheme:light}::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}::view-transition-new(root){z-index:2}html.tx,html.tx *{transition:background-color .6s ease,color .6s ease,border-color .6s ease!important}html.lt{color-scheme:light!important}html.dk{color-scheme:dark!important}html.lt body,html.dk body{color-scheme:inherit}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px;scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Fira Sans',Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:300;line-height:1.08;margin:0}h2{font-size:clamp(30px,4vw,46px)}h3{font-weight:600;font-size:19px;line-height:1.3}p{margin:0}img{display:block;max-width:100%}button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}section{padding:76px 0}.kick{font-weight:600;color:var(--mut);margin-bottom:12px;display:flex;gap:10px;align-items:center}.kick::before{content:"";width:14px;height:14px;background:var(--lime)}
+.lead{color:var(--mut);max-width:62ch;margin-top:14px}figure{margin:0;background:#fff}figcaption{color:#161616;font-size:14px;padding:8px 12px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{border:2px solid var(--ink);background:none;padding:8px 16px;min-height:44px}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}@media(max-width:700px){.dm{display:none!important}section{padding:52px 0}body{font-size:16px}}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0s)}.js .rv.in{opacity:1;transform:none}
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--lime);z-index:30}.fade{animation:fd .45s ease}@keyframes fd{from{opacity:.2;transform:scale(.985)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style><script>document.documentElement.classList.add('js')</script></head><body><div id="bar"></div>
+
+<style>nav{position:sticky;top:0;z-index:20;background:var(--hero);color:var(--on)}nav .w{display:flex;gap:22px;align-items:center;height:60px;overflow-x:auto}nav a,nav b,#tt{flex:none}#tt{border:2px solid var(--sub);background:none;color:var(--on);width:40px;height:40px;display:grid;place-items:center;padding:0}nav a{text-decoration:none;color:var(--sub);white-space:nowrap}nav a:hover,nav a.on{color:var(--acc)}nav .back{margin-right:auto;color:var(--acc);font-weight:600}
+.th{background:var(--hero);color:var(--on);padding:70px 0 80px;position:relative;overflow:hidden}.th canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.8}.th .w{position:relative}.th h1{font-size:clamp(28px,5.4vw,70px);max-width:20ch;letter-spacing:-1px}.th p{color:var(--sub)}
+.th .k{color:var(--acc);font-weight:600;margin-bottom:18px}.th .meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:26px}.th .meta b{color:var(--on);font-weight:600}</style>
+<nav><div class="w"><a class="back" href="index.html">← Portfolio</a><a href="#data">Data</a><a href="#model">Model</a><a href="#scenarios">Scenarios</a><a href="#risk">Risk</a><a href="#sensitivity">Sensitivity</a><button id="tt" aria-label="Switch light or dark theme"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></div></nav>
+<header class="th"><div class="w"><p class="k">Undergraduate thesis · Environmental Engineering, ITS · 2026</p>
+<h1>Estimating where SO₂ spreads around a sulfuric acid plant, using CFD driven by weather clustering</h1>
+<div class="meta"><p><b>Author</b> Abyan Daffa Luthfi Putra</p><p><b>Advisor</b> Dr. Abdu Fadli Assomadi, S.Si., M.T.</p><p class="dm"><b>Site</b> Sulfuric acid plant, East Java</p></div>
+<p style="margin-top:22px;max-width:60ch">Five years of weather, five simulations, one question: who is exposed?</p></div></header>
+
+<style>.dg2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px;margin-top:30px;align-items:start}.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:30px}.steps div{background:var(--pan);padding:20px}.steps b{display:block;font-weight:300;font-size:40px;color:var(--ink);line-height:1}
+@media(max-width:800px){.dg2{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps b{font-size:30px}.steps div{padding:14px}}</style>
+<section id="data"><div class="w"><p class="kick rv">1 · Data and clustering</p><h2 class="rv">Five years of weather, five conditions</h2>
+<p class="lead rv dm">Hourly records from Meteorological Station II Tanjung Perak, Surabaya (2021–2025): temperature, humidity, wind speed and direction, and pressure. K-Means grouped them; the Elbow method, Silhouette, Davies–Bouldin and Calinski–Harabasz scores chose five clusters, and the medoid of each became a simulation input.</p>
+<div class="steps"><div class="rv"><b data-to="43818">43,818</b>hourly records</div><div class="rv" style="--d:.08s"><b>2–10</b>cluster counts tested</div><div class="rv" style="--d:.16s"><b data-to="5">5</b>weather types chosen</div><div class="rv" style="--d:.24s"><b>1</b>real observed hour per type (medoid)</div></div>
+<div class="dg2"><figure class="rv"><img src="img/t-rose.jpg" alt="Wind rose for Surabaya, 2021 to 2025" loading="lazy"><figcaption>Wind rose, Surabaya 2021–2025.</figcaption></figure><figure class="rv" style="--d:.1s"><img src="img/so2roses2.jpg" alt="Wind roses of the five weather clusters" loading="lazy"><figcaption>The five weather types after clustering.</figcaption></figure></div></div></section>
+
+<style>#model{background:var(--pan)}.mg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:30px}.mg figure img{aspect-ratio:4/3;object-fit:contain;width:100%;background:#fff}.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:30px}.facts div{border-left:4px solid var(--acc);padding-left:14px}.facts p{color:var(--mut);font-size:15px}
+@media(max-width:800px){.mg,.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
+<section id="model"><div class="w"><p class="kick rv">2 · CFD model</p><h2 class="rv">Simulation in ANSYS Fluent</h2>
+<div class="facts"><div class="rv" style="--d:0.00s"><h3>Domain</h3><p>2,500 m downwind, 500 m high</p></div><div class="rv" style="--d:0.08s"><h3>Geometry</h3><p>Buildings within 500 m</p></div><div class="rv" style="--d:0.16s"><h3>Mesh</h3><p>5 m → 0.1 m at the stack</p></div><div class="rv" style="--d:0.24s"><h3>Physics</h3><p>Realizable k-ε, species transport</p></div></div>
+<div class="mg"><figure class="rv" style="--d:0.00s"><img src="img/tadomain.jpg" alt="Domain" loading="lazy"><figcaption>Domain</figcaption></figure><figure class="rv" style="--d:0.08s"><img src="img/tageom.jpg" alt="Buildings and stack" loading="lazy"><figcaption>Buildings and stack</figcaption></figure><figure class="rv" style="--d:0.16s"><img src="img/tamesh.jpg" alt="Mesh" loading="lazy"><figcaption>Mesh</figcaption></figure><figure class="rv" style="--d:0.24s"><img src="img/taresid.jpg" alt="Solver residuals" loading="lazy"><figcaption>Solver residuals</figcaption></figure></div></div></section>
+
+<style>.sx{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:26px;margin-top:30px;align-items:start}.sbox{background:var(--navy);color:#FAFAFA;padding:26px}.sbox .big{font-size:72px;font-weight:300;line-height:1;color:var(--lime)}.sbox{}@media(max-width:700px){.sbox .big{font-size:54px}.seg button{padding:6px 12px;min-height:40px;font-size:15px}.mg figcaption,.steps div{font-size:14px}}.sbox dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:20px 0 0}.sbox dt{color:#AEB5D0}.sbox dd{margin:0;font-weight:600}
+.gauge{height:12px;background:#2A3060;margin-top:20px;position:relative}.gauge i{display:block;height:100%;background:var(--lime);transition:width .7s cubic-bezier(.2,.7,.2,1)}.gauge i.over{background:#E8452C}.gauge::after{content:'';position:absolute;top:-6px;bottom:-6px;left:60.2%;border-left:2px dashed #FAFAFA}.gl{display:flex;justify-content:space-between;font-size:13px;color:#AEB5D0;margin-top:6px}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:30px}@media(max-width:800px){.sx,.more{grid-template-columns:1fr}}</style>
+<section id="scenarios"><div class="w"><p class="kick rv">3 · Scenario explorer</p><h2 class="rv">Switch the weather</h2>
+
+<div class="seg rv" style="margin-top:24px" role="group" aria-label="Scenario"><button data-s="1" aria-pressed="false">Scenario 1</button><button data-s="2" aria-pressed="false">Scenario 2</button><button data-s="3" aria-pressed="false">Scenario 3</button><button data-s="4" aria-pressed="false">Scenario 4</button><button data-s="5" aria-pressed="true">Scenario 5</button></div>
+<div class="sx"><div class="sbox rv"><p style="color:var(--sub)">Peak at 2 m height</p><p class="big" id="spk">249</p><p>µg/m³</p><div class="gauge"><i id="sg"></i></div><div class="gl"><span>0</span><span>limit 150</span><span>250</span></div>
+<dl><dt>Wind</dt><dd id="sw"></dd><dt>Share of limit</dt><dd id="ssh"></dd><dt>Exceeds from</dt><dd id="sex"></dd><dt>Cluster</dt><dd id="scl"></dd></dl></div>
+<figure class="rv" style="--d:.1s"><img id="shm" src="img/t-hm5.jpg" alt="SO₂ heatmap for the selected scenario"><figcaption id="shc"></figcaption></figure></div>
+<div class="more"><figure class="rv"><img src="img/t-prof.jpg" alt="Maximum SO₂ at 2 m against distance, five scenarios" loading="lazy"><figcaption>Peak at 2 m vs distance. 3 of 5 cross the limit.</figcaption></figure>
+<figure class="rv dm" style="--d:.1s"><img src="img/t-sec.jpg" alt="Vertical sections of the plume for five scenarios" loading="lazy" style="max-height:520px;margin:0 auto"><figcaption>In calm air the plume reaches the ground.</figcaption></figure></div></div></section>
+
+<style>#risk{background:var(--hero);color:var(--on)}#risk .kick{color:var(--acc)}#risk .lead{color:var(--sub)}.rk{margin-top:24px}.rk figure{display:none}.rk figure.on{display:block}</style>
+<section id="risk"><div class="w"><p class="kick rv">4 · From concentration to risk</p><h2 class="rv">The highest concentration is not the highest risk</h2>
+<p class="lead rv">Risk = concentration × who lives there. The high-risk band lies over dense housing to the southeast.</p>
+<div class="seg rv" style="margin-top:24px" role="group" aria-label="Map"><button data-m="t-risk" aria-pressed="true">Combined risk</button><button data-m="t-riskp" aria-pressed="false">Risk by scenario</button><button data-m="t-conc" aria-pressed="false">Concentration by scenario</button><button data-m="t-vul" aria-pressed="false">Population vulnerability</button></div>
+<div class="rk rv"><figure class="on" data-m="t-risk"><img src="img/t-risk.jpg" alt="Combined exposure risk, five scenarios, 50 m grid at 2 m height" loading="lazy" style="max-height:760px;margin:0 auto"><figcaption>Combined exposure risk, five scenarios, 50 m grid at 2 m height</figcaption></figure><figure class="" data-m="t-riskp"><img src="img/t-riskp.jpg" alt="Exposure risk for each scenario" loading="lazy" style="max-height:760px;margin:0 auto"><figcaption>Exposure risk for each scenario</figcaption></figure><figure class="" data-m="t-conc"><img src="img/t-conc.jpg" alt="SO₂ concentration for each scenario" loading="lazy" style="max-height:760px;margin:0 auto"><figcaption>SO₂ concentration for each scenario</figcaption></figure><figure class="" data-m="t-vul"><img src="img/t-vul.jpg" alt="Population vulnerability around the plant" loading="lazy" style="max-height:760px;margin:0 auto"><figcaption>Population vulnerability around the plant</figcaption></figure></div></div></section>
+
+<style>.sv{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr);gap:26px;margin-top:28px;align-items:start}.sv .ctl{display:grid;gap:18px}.sv .ctl p{color:var(--mut)}@media(max-width:800px){.sv{grid-template-columns:1fr}}</style>
+<section id="sensitivity"><div class="w"><p class="kick rv">5 · Sensitivity</p><h2 class="rv">What changes the result?</h2>
+<p class="lead rv">Nine runs, three per factor.</p>
+<div class="sv"><div class="ctl rv"><div><h3 style="margin-bottom:10px">Factor</h3><div class="seg" id="sf"><button data-f="building" aria-pressed="true">Building height</button><button data-f="stack" aria-pressed="false">Stack height</button><button data-f="emission" aria-pressed="false">Emission rate</button></div></div>
+<div><h3 style="margin-bottom:10px">Value</h3><div class="seg" id="sl"></div></div><div id="svar"><h3 style="margin-bottom:10px">Show</h3><div class="seg" id="sv"><button data-v="c" aria-pressed="true">SO₂ concentration</button><button data-v="v" aria-pressed="false">Wind speed</button><button data-v="k" aria-pressed="false">Turbulent kinetic energy</button></div></div><p id="snote"></p></div>
+<figure class="rv" style="--d:.1s"><img id="simg" src="img/b10c.jpg" alt="Sensitivity result"><figcaption id="scap"></figcaption></figure></div></div></section>
+
+<style>.end{background:var(--pan)}.lim{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:26px}.lim div{border-left:4px solid var(--acc);padding-left:14px}.lim p{color:var(--mut)}@media(max-width:800px){.lim{grid-template-columns:1fr}}
+.btn{display:inline-block;background:var(--navy);color:var(--lime);padding:12px 20px;font-weight:600;text-decoration:none;margin-top:30px}</style>
+<section class="end"><div class="w"><p class="kick rv">6 · Limits and next steps</p><h2 class="rv">Limits</h2>
+<div class="lim"><div class="rv"><h3>Model only</h3><p>Simulated, not measured; needs field validation.</p></div><div class="rv" style="--d:.08s"><h3>Flat terrain</h3><p>Ground elevation not modelled.</p></div><div class="rv" style="--d:.16s"><h3>Next step</h3><p>Add terrain and build an early warning.</p></div></div>
+<a class="btn" href="index.html#thesis">← Back to the portfolio</a></div></section>
+
+<script>
+{
+{const r=document.documentElement;const sys=()=>false;
+function apply(m){r.classList.toggle('lt',m==='light');r.classList.toggle('dk',m==='dark')}
+let mode=null;try{mode=localStorage.getItem('pf-theme')}catch(e){};if(mode)apply(mode);
+document.getElementById('tt').addEventListener('click',e=>{const dark=r.classList.contains('dk')||(!r.classList.contains('lt')&&sys());mode=dark?'light':'dark';try{localStorage.setItem('pf-theme',mode)}catch(x){}
+ const RMx=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(document.startViewTransition&&!RMx){const bt=e.currentTarget.getBoundingClientRect(),x=bt.left+bt.width/2,y=bt.top+bt.height/2,rad=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  const vt=document.startViewTransition(()=>apply(mode));vt.ready.then(()=>document.documentElement.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${rad}px at ${x}px ${y}px)`]},{duration:650,easing:'cubic-bezier(.2,.7,.2,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{})}
+ else{r.classList.add('tx');apply(mode);setTimeout(()=>r.classList.remove('tx'),700)}})}
+const SC=[[1, 0, 4.12, 142, null], [2, 1, 2.06, 194, 875], [3, 2, 3.6, 137, null], [4, 3, 2.06, 215, 775], [5, 4, 1.03, 249, 750]],SENS={"building": ["Building height", "Taller buildings, bigger wakes that trap air.", [["10 m", "b10"], ["20 m", "b20"], ["30 m", "b30"]]], "stack": ["Stack height", "Lower stacks bring more SO₂ to the ground.", [["20 m", "s20"], ["50 m", "s50"], ["100 m", "s100"]]], "emission": ["Emission rate", "7× the emission gives about 7× the concentration.", [["10.20 g/s", "e1"], ["26.93 g/s", "e2"], ["71.59 g/s", "e3"]]]},VAR={"c": "SO₂ concentration", "v": "Wind speed", "k": "Turbulent kinetic energy"};
+const $=i=>document.getElementById(i),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const press=(g,b)=>g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+function swap(img,src,alt){if(img.getAttribute('src')===src)return;img.src=src;if(alt)img.alt=alt;img.classList.remove('fade');void img.offsetWidth;img.classList.add('fade')}
+function scen(n){const [i,cl,w,pk,ex]=SC[n-1];$('spk').textContent=pk;$('sw').textContent=w+' m/s';$('ssh').textContent=Math.round(pk/150*100)+'%';$('sex').textContent=ex?ex.toLocaleString('en-US')+' m downwind':'Stays below the limit';$('scl').textContent='Cluster '+cl+' (medoid)';
+ const g=$('sg');g.style.width=Math.min(100,pk/250*100)+'%';g.classList.toggle('over',pk>150);swap($('shm'),'img/t-hm'+n+'.jpg','SO₂ heatmap, scenario '+n);$('shc').textContent='Scenario '+n+': first 500 m, at 2 m (left) and stack height (right).'}
+document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{press(b.parentNode,b);scen(+b.dataset.s)}));scen(5);
+document.querySelectorAll('button[data-m]').forEach(b=>b.addEventListener('click',()=>{press(b.parentNode,b);document.querySelectorAll('.rk figure').forEach(f=>f.classList.toggle('on',f.dataset.m===b.dataset.m))}));
+let F='building',L=0,V='c';
+function sens(){const [name,note,lv]=SENS[F];$('sl').innerHTML=lv.map(([t],i)=>`<button data-l="${i}" aria-pressed="${i===L}">${t}</button>`).join('');
+ const em=F==='emission';$('svar').hidden=em;$('snote').textContent=note;const key=lv[L][1]+(em?'':V);
+ swap($('simg'),'img/'+key+'.jpg',name+' '+lv[L][0]);$('scap').textContent=name+' '+lv[L][0]+(em?': SO₂ mass fraction at several planes.':': '+VAR[V]+' at 2 m, 30 m and a vertical section.')}
+$('sf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;press($('sf'),b);F=b.dataset.f;L=0;sens()});
+$('sl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;L=+b.dataset.l;sens()});
+$('sv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;press($('sv'),b);V=b.dataset.v;sens()});sens();
+const fmt=n=>n.toLocaleString('en-US');function count(el){const to=+el.dataset.to;if(RM){el.textContent=fmt(to);return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1400);el.textContent=fmt(Math.round(to*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-to]').forEach(count);io.unobserve(e.target)}},{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>{if(!RM)el.querySelectorAll('[data-to]').forEach(x=>x.textContent='0');io.observe(el)});if(RM)document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.transform=`scaleX(${h.scrollTop/(h.scrollHeight-h.clientHeight)||0})`},{passive:true});
+const links=[...document.querySelectorAll('nav a[href^="#"]')];const secs=links.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);let lock=0;
+function mark(id){links.forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);if(on&&a.scrollIntoView&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollTo({left:a.offsetLeft-a.parentNode.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})})}
+function spy(){if(Date.now()<lock)return;const h=document.documentElement;let id='';if(h.scrollTop+innerHeight>=h.scrollHeight-4)id=secs[secs.length-1].id;else for(const s of secs)if(s.getBoundingClientRect().top<=110)id=s.id;mark(id)}
+addEventListener('scroll',spy,{passive:true});spy();
+links.forEach(a=>a.addEventListener('click',()=>{mark(a.getAttribute('href').slice(1));lock=Date.now()+900}));
+
+}
+</script>
+</body></html>
