@@ -43,18 +43,6 @@ img{display:block;max-width:100%}
   font-variant-numeric:tabular-nums;color:var(--ink3)}
 .num{font-variant-numeric:tabular-nums}
 
-/* ============ 01 odometer loader ============ */
-#load{position:fixed;inset:0;z-index:999;background:var(--paper);
-  display:grid;place-items:center;transition:opacity .5s var(--e),visibility .5s}
-#load.done{opacity:0;visibility:hidden}
-.odo{display:flex;align-items:flex-end;gap:1px;
-  font-family:var(--mono);font-weight:500;font-size:clamp(48px,8.4vw,92px);letter-spacing:-.045em}
-.od{height:1.12em;overflow:hidden;display:block}
-.od i{display:block;font-style:normal;transition:transform .85s var(--e)}
-.od i b{display:flex;align-items:center;justify-content:center;font-weight:inherit;height:1.12em;line-height:1}
-.odo small{font-size:.26em;color:var(--ink3);font-weight:400;margin-left:.18em;letter-spacing:0}
-.load-cap{position:fixed;left:0;right:0;bottom:44px;text-align:center}
-
 /* ============ nav ============ */
 nav{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--paper) 86%,transparent);
   backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--line)}
@@ -452,6 +440,16 @@ body,nav,.card,.chart,.kv>div,.flow>div,.pj,.oam,.dock{
   transition:background-color .45s var(--e),color .45s var(--e),border-color .45s var(--e)}
 /* ---- animasi gulir ---- */
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--e),transform .7s var(--e)}
+.intro{opacity:0;transform:translateY(22px);
+  transition:opacity .8s var(--e) var(--d,0ms),transform .8s var(--e) var(--d,0ms)}
+.ready .intro{opacity:1;transform:none}
+.portrait.intro{transform:translateY(26px) scale(.986)}
+.ready .portrait.intro{transform:none}
+.portrait.intro::before{opacity:0;transition:opacity 1.6s var(--e) calc(var(--d,0ms) + 260ms)}
+.ready .portrait.intro::before{opacity:1}
+nav.intro{transform:none}
+@media(prefers-reduced-motion:reduce){.intro,.portrait.intro{opacity:1;transform:none;transition:none}
+  .portrait.intro::before{opacity:1;transition:none}}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 /* ---- hover tombol: tinta menyebar dari kursor ---- */
@@ -672,14 +670,7 @@ section{scroll-margin-top:74px}
 </head>
 <body>
 
-<div id="load">
-  <div class="odo" aria-hidden="true">
-    <span class="od" id="d1"><i></i></span><span class="od" id="d2"><i></i></span><span class="od" id="d3"><i></i></span><small>%</small>
-  </div>
-  <p class="load-cap mono">ABYAN DAFFA — ENGINEERING PORTFOLIO</p>
-</div>
-
-<nav>
+<nav class="intro">
   <div class="w">
     <a class="brand" href="#top"><span>AD</span>Abyan Daffa</a>
     <div class="nlinks">
@@ -706,30 +697,30 @@ section{scroll-margin-top:74px}
 <header class="hero" id="top">
   <div class="w heroGrid">
     <div>
-      <h1>I'm Abyan<br>Daffa.</h1>
-      <p class="lede">Final-year Environmental Engineering student at ITS Surabaya. Air dispersion modelling, exposure risk mapping and hydrogen energy systems.</p>
-      <div class="chips">
+      <h1 class="intro" style="--d:90ms">I'm Abyan<br>Daffa.</h1>
+      <p class="lede intro" style="--d:180ms">Final-year Environmental Engineering student at ITS Surabaya. Air dispersion modelling, exposure risk mapping and hydrogen energy systems.</p>
+      <div class="chips intro" style="--d:260ms">
         <span>ANSYS Fluent CFD</span><span>AERMOD</span><span>Exposure risk</span><span class="lead">Ahli K3 Umum</span>
       </div>
-      <div class="cta">
+      <div class="cta intro" style="--d:330ms">
         <a class="btn mag" href="#" id="cvBtn">View my CV
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
         <a class="btn ghost mag" href="#projects">See projects</a>
       </div>
-      <p class="nowline"><i class="dot"></i>Now: thesis on SO₂ dispersion with CFD</p>
+      <p class="nowline intro" style="--d:400ms"><i class="dot"></i>Now: thesis on SO₂ dispersion with CFD</p>
     </div>
-    <div class="portrait"><img src="img/cutout.webp?v=3" alt="Portrait of Abyan Daffa Luthfi Putra"></div>
+    <div class="portrait intro" style="--d:150ms"><img src="img/cutout.webp?v=3" alt="Portrait of Abyan Daffa Luthfi Putra"></div>
   </div>
 
   <div class="metrics">
     <div class="w">
-      <div class="met"><b class="num">2</b><p>CFD studies — H₂S at Kamojang, SO₂ for my thesis</p></div>
-      <div class="met"><b class="num">3</b><u>of 5</u><p>weather scenarios above the SO₂ limit</p></div>
-      <div class="met"><b class="num">498</b><u>km/m³</u><p>hydrogen efficiency, Antasena 2026</p></div>
-      <div class="met"><b class="num">1st</b><u>overall</u><p>Shell Eco-marathon 2026</p></div>
+      <div class="met intro" style="--d:470ms"><b class="num">2</b><p>CFD studies — H₂S at Kamojang, SO₂ for my thesis</p></div>
+      <div class="met intro" style="--d:530ms"><b class="num">3</b><u>of 5</u><p>weather scenarios above the SO₂ limit</p></div>
+      <div class="met intro" style="--d:590ms"><b class="num">498</b><u>km/m³</u><p>hydrogen efficiency, Antasena 2026</p></div>
+      <div class="met intro" style="--d:650ms"><b class="num">1st</b><u>overall</u><p>Shell Eco-marathon 2026</p></div>
     </div>
   </div>
-  <div class="wwith"><div class="w"><b>Worked with</b>
+  <div class="wwith intro" style="--d:620ms"><div class="w"><b>Worked with</b>
     <img class="lgo" src="img/logo-pge.png" alt="Pertamina Geothermal Energy" loading="lazy">
     <img class="lgo" src="img/logo-slb.png" alt="SLB" loading="lazy">
     <img class="lgo" src="img/logo-shell.png" alt="Shell Eco-marathon" loading="lazy"><img class="lgo" src="img/logo-antasena.png" alt="Antasena ITS Team" loading="lazy"><img class="lgo inv" src="img/logo-spectronik.png" alt="Spectronik" loading="lazy"><img class="lgo dk" src="img/logo-its.png" alt="Institut Teknologi Sepuluh Nopember" loading="lazy"></div></div>
@@ -1241,25 +1232,6 @@ section{scroll-margin-top:74px}
   </div>
 </dialog>
 <script>
-/* ---- 01 odometer loader ---- */
-(function(){
-  const box=[document.getElementById('d1'),document.getElementById('d2'),document.getElementById('d3')];
-  box.forEach(s=>{const i=s.querySelector('i');let h='';for(let n=0;n<=9;n++)h+='<b>'+n+'</b>';i.innerHTML=h+'<b>0</b>';});
-  function show(v){
-    const s=String(v).padStart(3,' ');
-    box.forEach((el,k)=>{
-      const ch=s[k], i=el.querySelector('i');
-      if(ch===' '){el.style.width='0';return;} el.style.width='';
-      i.style.transform='translateY(-'+(Number(ch)*1.12)+'em)';
-    });
-  }
-  let v=0; show(0);
-  const step=()=>{v=Math.min(100,v+Math.ceil((100-v)/6)+2);show(v);
-    if(v<100)setTimeout(step,150); else setTimeout(()=>document.getElementById('load').classList.add('done'),620);};
-  addEventListener('load',()=>setTimeout(step,220));
-  setTimeout(()=>{if(!document.getElementById('load').classList.contains('done'))step();},2600);
-})();
-
 /* ---- 03 magnetic button ---- */
 document.querySelectorAll('.mag').forEach(b=>{
   b.addEventListener('pointermove',e=>{
@@ -1535,8 +1507,15 @@ tg.addEventListener('click',()=>setT(tg.classList.contains('on')?'light':'dark')
 
 /* ---- animasi gulir ---- */
 (function(){
+  var go=function(){document.documentElement.classList.add('ready')};
+  if(document.readyState==='complete') requestAnimationFrame(go);
+  else addEventListener('load',function(){requestAnimationFrame(go)});
+  setTimeout(go,1500);
+})();
+
+(function(){
   const sel='section > .w > *, .pj, .gal figure, .tl article, .kv>div, .flow>div, .tkg, .news a, .awl div';
-  const els=[...document.querySelectorAll(sel)].filter(e=>!e.closest('#load'));
+  const els=[...document.querySelectorAll(sel)];
   els.forEach(e=>e.classList.add('rv'));
   const io=new IntersectionObserver((es)=>es.forEach(e=>{
     if(e.isIntersecting){
