@@ -1176,7 +1176,7 @@ section{scroll-margin-top:74px}
   <div class="w">
     <div class="shead"><span class="lab">Documents</span></div>
     <h2>Documents</h2>
-    <div class="gal" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))"><figure><img src="img/cert-sem.jpg" alt="Best of the Best 2026" loading="lazy"><figcaption><b>Best of the Best 2026</b><br>Shell Eco-marathon · 1st place overall</figcaption></figure><figure><img src="img/cert-ak3u.jpg" alt="Ahli K3 Umum (AK3U)" loading="lazy"><figcaption><b>Ahli K3 Umum (AK3U)</b><br>LSP K3 Nasional · competent, September 2026</figcaption></figure><figure><img src="img/cert-poster.jpg" alt="Best Poster" loading="lazy"><figcaption><b>Best Poster</b><br>Capstone exhibition, Environmental Engineering ITS</figcaption></figure><figure><img src="img/cert-transcript.jpg" alt="Academic transcript" loading="lazy"><figcaption><b>Academic transcript</b><br>ITS · GPA 3.43 / 4.00</figcaption></figure></div>
+    <div class="gal" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))"><figure id="best-of-the-best"><img src="img/cert-sem.jpg" alt="Best of the Best 2026" loading="lazy"><figcaption><b>Best of the Best 2026</b><br>Shell Eco-marathon · 1st place overall</figcaption></figure><figure id="ak3u"><img src="img/cert-ak3u.jpg" alt="Ahli K3 Umum (AK3U)" loading="lazy"><figcaption><b>Ahli K3 Umum (AK3U)</b><br>LSP K3 Nasional · competent, September 2026</figcaption></figure><figure id="best-poster"><img src="img/cert-poster.jpg" alt="Best Poster" loading="lazy"><figcaption><b>Best Poster</b><br>Capstone exhibition, Environmental Engineering ITS</figcaption></figure><figure id="transcript"><img src="img/cert-transcript.jpg" alt="Academic transcript" loading="lazy"><figcaption><b>Academic transcript</b><br>ITS · GPA 3.43 / 4.00</figcaption></figure></div>
     <div class="dlist"><div><span>Capstone poster</span><span class="src">Palolo transmigration area, team PT Teh Hijau</span><button data-img="img/poster-full.jpg" data-t="Capstone poster">View</button></div><div><span>Webinar with SLB</span><span class="src">Antasena ITS and SLB Eureka Sustainability</span><button data-img="img/doc-slb.jpg" data-t="Webinar with SLB">View</button></div><div><span>1st, Technical Innovation Award</span><span class="src">Shell Eco-marathon 2026</span><button data-img="img/cert-tech-innovation.jpg" data-t="1st, Technical Innovation Award">View</button></div><div><span>2nd, Prototype Hydrogen</span><span class="src">Shell Eco-marathon 2026</span><button data-img="img/cert-proto-2026.jpg" data-t="2nd, Prototype Hydrogen">View</button></div><div><span>1st, Vehicle Design Award</span><span class="src">Shell Eco-marathon 2025</span><button data-img="img/cert-vehicle-design.jpg" data-t="1st, Vehicle Design Award">View</button></div><div><span>2nd, Carbon Footprint Reduction</span><span class="src">Shell Eco-marathon 2025</span><button data-img="img/cert-carbon.jpg" data-t="2nd, Carbon Footprint Reduction">View</button></div><div><span>2nd, Communication Award</span><span class="src">Shell Eco-marathon 2025</span><button data-img="img/cert-communication.jpg" data-t="2nd, Communication Award">View</button></div><div><span>3rd, Prototype Hydrogen</span><span class="src">Shell Eco-marathon 2025</span><button data-img="img/cert-proto-2025.jpg" data-t="3rd, Prototype Hydrogen">View</button></div><div><span>Python Programming</span><span class="src">Dicoding &amp; Google</span><button data-img="img/cert-python.jpg" data-t="Python Programming">View</button></div><div><span>Data Visualization</span><span class="src">Dicoding Academy</span><button data-img="img/cert-dataviz.jpg" data-t="Data Visualization">View</button></div><div><span>Machine Learning Development</span><span class="src">Dicoding &amp; IBM</span><button data-img="img/cert-ml.jpg" data-t="Machine Learning Development">View</button></div><div><span>Web Programming Fundamentals</span><span class="src">Dicoding &amp; Google</span><button data-img="img/cert-web.jpg" data-t="Web Programming Fundamentals">View</button></div><div><span>JavaScript Programming</span><span class="src">Dicoding Academy</span><button data-img="img/cert-js.jpg" data-t="JavaScript Programming">View</button></div></div>
   </div>
 </section>
@@ -1650,6 +1650,32 @@ document.addEventListener('keydown',function(e){
   if(!c)return; e.preventDefault(); openP(c.dataset.k,c);
 });
 })();
+
+/* ---- jangkar lama dari CV dan tautan yang sudah tersebar ---- */
+(function(){
+  var SEC={ 'proto-2026':'awards','tech-innovation':'awards','proto-2025':'awards',
+            'communication':'awards','carbon':'awards','vehicle-design':'awards',
+            'python':'tools','dataviz':'tools','ml':'tools','web':'tools','js':'tools' };
+  function route(){
+    var h=(location.hash||'').slice(1); if(!h) return;
+    var el=!SEC[h]&&document.getElementById(h);
+    if(el&&el.tagName==='FIGURE'){
+      setTimeout(function(){
+        el.scrollIntoView({behavior:'smooth',block:'center'});
+        el.classList.add('flash'); setTimeout(function(){el.classList.remove('flash')},1700);
+      },260);
+      return;
+    }
+    if(el) return;
+    var card=document.querySelector('.pj[data-k="'+h.replace(/[^a-z0-9-]/gi,'')+'"]');
+    if(card){ setTimeout(function(){ card.dispatchEvent(new MouseEvent('click',{bubbles:true})); },340); return; }
+    var sec=SEC[h]&&document.getElementById(SEC[h]);
+    if(sec) setTimeout(function(){ sec.scrollIntoView({behavior:'smooth',block:'start'}); },260);
+  }
+  addEventListener('hashchange',route);
+  if(document.readyState==='complete') route(); else addEventListener('load',route);
+})();
+
 </script>
 </body>
 </html>
