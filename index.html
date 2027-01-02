@@ -56,6 +56,9 @@ nav .w{display:flex;align-items:center;gap:20px;height:60px}
 .nlinks a:hover{color:var(--ink);background:var(--sink)}
 .nact{display:flex;align-items:center;gap:8px}
 
+.nlinks a{white-space:nowrap}
+@media(max-width:1000px){.nlinks a{padding:7px 7px;font-size:14.5px}nav .w{gap:12px}}
+
 /* 08 search expand */
 .srch{display:flex;align-items:center;height:34px;border-radius:999px;background:var(--sink);
   border:1px solid transparent;width:34px;overflow:hidden;
@@ -685,7 +688,7 @@ section{scroll-margin-top:74px}
   <div class="w">
     <a class="brand" href="#top"><span>AD</span>Abyan Daffa</a>
     <div class="nlinks">
-      <a href="#thesis">Highlights</a><a href="#beyond">Activities</a><a href="#projects">Projects</a>
+      <a href="#thesis">Highlights</a><a href="#beyond">Activities</a><a href="#projects">Projects</a><a href="so2/">SO₂ model</a>
       <a href="#experience">Experience</a><a href="#awards">Awards</a><a href="#contact">Contact</a>
     </div>
     <div class="nact">
@@ -802,7 +805,7 @@ section{scroll-margin-top:74px}
     </div>
 
     <div class="links">
-      <a class="btn mag" href="https://so2-dispersion.daffaabyan05.workers.dev/" target="_blank" rel="noopener">Open my thesis website
+      <a class="btn mag" href="so2/">Open the SO₂ prediction
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
       <a class="btn ghost mag" href="thesis.html">Figure explorer</a>
     </div>
@@ -1084,11 +1087,12 @@ section{scroll-margin-top:74px}
     <div class="shead"><span class="lab">Live sites</span></div>
     <h2>Live websites</h2>
     <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:28px">
-      <div class="card"><img src="img/riskmap.jpg" alt="Thesis defense website" loading="lazy">
-        <div class="pad"><i class="mono">UNDERGRADUATE THESIS</i><h3 style="font-size:17px;margin-top:6px">Thesis defense website</h3>
-        <p style="font-size:15px;color:var(--ink2);margin-top:6px">3D slides of the SO₂ plume, from background to conclusions.</p>
+      <div class="card"><img src="img/riskmap.jpg" alt="SO₂ prediction website" loading="lazy">
+        <div class="pad"><i class="mono">UNDERGRADUATE THESIS</i><h3 style="font-size:17px;margin-top:6px">SO₂ prediction website</h3>
+        <p style="font-size:15px;color:var(--ink2);margin-top:6px">Hourly wind map, predicted SO₂ plume, research flow and a 3D model.</p>
         <div class="links" style="margin-top:16px">
-          <a class="btn mag" href="https://so2-dispersion.daffaabyan05.workers.dev/" target="_blank" rel="noopener">Open the website</a>
+          <a class="btn mag" href="so2/">Open the website</a>
+          <a class="btn ghost mag" href="so2/flow.html">Research flow</a>
           <a class="btn ghost mag" href="thesis.html">Figure explorer</a></div></div></div>
       <div class="card"><img src="img/peta.jpg" alt="Capstone 3D map" loading="lazy">
         <div class="pad"><i class="mono">CAPSTONE</i><h3 style="font-size:17px;margin-top:6px">PT Teh Hijau, Palolo</h3>
@@ -1349,8 +1353,10 @@ si.addEventListener('keydown',e=>{
 /* ---- 01 toggle squash (theme) ---- */
 const tg=document.getElementById('tg');
 const setT=m=>{document.documentElement.style.colorScheme=m;tg.classList.toggle('on',m==='dark')};
-setT(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
-tg.addEventListener('click',()=>setT(tg.classList.contains('on')?'light':'dark'));
+// the choice is shared with the SO₂ pages
+let tm0=null;try{tm0=localStorage.getItem('tema')}catch(e){}
+setT(tm0?(tm0==='d'?'dark':'light'):matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+tg.addEventListener('click',()=>{const m=tg.classList.contains('on')?'light':'dark';setT(m);try{localStorage.setItem('tema',m==='dark'?'d':'l')}catch(e){}});
 
 /* ---- scenario chart + 09 velocity tilt ---- */
 (function(){
